@@ -44,9 +44,20 @@
         package:@"Sign=WXPay" sign:@"SIGN"];
     order.alipayCredential = [[DHAlipayCredential alloc] initWithOrderString:@"ALIPAY_ORDER_STRING"];
 
+    __weak typeof(self) weakSelf = self;
     [DHPay payWithOrder:order fromViewController:self completion:^(DHPayResult *result) {
-        NSLog(@"OC 支付结果 status=%ld channel=%ld raw=%@",
-              (long)result.status, (long)result.channel, result.rawCode);
+        NSLog(@"OC 支付结果 status=%ld channel=%ld raw=%@ msg=%@",
+              (long)result.status, (long)result.channel, result.rawCode, result.message);
+        NSString *statusText = @{ @(DHPayResultStatusSuccess): @"成功",
+                                  @(DHPayResultStatusFailure): @"失败",
+                                  @(DHPayResultStatusCancel):  @"取消" }[@(result.status)] ?: @"未知";
+        NSString *msg = [NSString stringWithFormat:@"status=%@\nrawCode=%@\n%@",
+                         statusText, result.rawCode ?: @"-", result.message ?: @""];
+        UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"支付结果"
+                                                                      message:msg
+                                                               preferredStyle:UIAlertControllerStyleAlert];
+        [alert addAction:[UIAlertAction actionWithTitle:@"好" style:UIAlertActionStyleDefault handler:nil]];
+        [weakSelf presentViewController:alert animated:YES completion:nil];
     }];
 }
 
