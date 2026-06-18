@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		1FAACEBCA1BD5F6D83479E09 /* Pods_DHPaySDK_Tests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 44F8539CBBD9448064B61108 /* Pods_DHPaySDK_Tests.framework */; };
+		3518999E34C8F19C16ED4BD3 /* DHCredentialTests.m in Sources */ = {isa = PBXBuildFile; fileRef = ED9C5FB75B7123320641D08A /* DHCredentialTests.m */; };
 		6003F58E195388D20070C39A /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 6003F58D195388D20070C39A /* Foundation.framework */; };
 		6003F590195388D20070C39A /* CoreGraphics.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 6003F58F195388D20070C39A /* CoreGraphics.framework */; };
 		6003F592195388D20070C39A /* UIKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 6003F591195388D20070C39A /* UIKit.framework */; };
@@ -20,11 +21,11 @@
 		6003F5B1195388D20070C39A /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 6003F58D195388D20070C39A /* Foundation.framework */; };
 		6003F5B2195388D20070C39A /* UIKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 6003F591195388D20070C39A /* UIKit.framework */; };
 		6003F5BA195388D20070C39A /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 6003F5B8195388D20070C39A /* InfoPlist.strings */; };
-		6003F5BC195388D20070C39A /* Tests.m in Sources */ = {isa = PBXBuildFile; fileRef = 6003F5BB195388D20070C39A /* Tests.m */; };
 		71719F9F1E33DC2100824A3D /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 71719F9D1E33DC2100824A3D /* LaunchScreen.storyboard */; };
 		873B8AEB1B1F5CCA007FD442 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 873B8AEA1B1F5CCA007FD442 /* Main.storyboard */; };
 		9BD34BD152753FE74DA4D5B1 /* DHPayResultTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 89FBED3EAD05E814EE3721BD /* DHPayResultTests.m */; };
 		CF53EC321897665805C2199B /* Pods_DHPaySDK_Example.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B9CCD858559E5B7A4AD9CD85 /* Pods_DHPaySDK_Example.framework */; };
+		F57427FD9FD5F3856E806151 /* DHPayOrderTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 6DC911E5F8FE33322BB9B28D /* DHPayOrderTests.m */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -38,7 +39,7 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
-		2BE2060FA55942647624B407 /* README.md */ = {isa = PBXFileReference; includeInIndex = 1; name = README.md; path = ../README.md; sourceTree = "<group>"; };
+		2BE2060FA55942647624B407 /* README.md */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = net.daringfireball.markdown; name = README.md; path = ../README.md; sourceTree = "<group>"; };
 		44F8539CBBD9448064B61108 /* Pods_DHPaySDK_Tests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_DHPaySDK_Tests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		6003F58A195388D20070C39A /* DHPaySDK_Example.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = DHPaySDK_Example.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		6003F58D195388D20070C39A /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = System/Library/Frameworks/Foundation.framework; sourceTree = SDKROOT; };
@@ -57,17 +58,18 @@
 		6003F5AF195388D20070C39A /* XCTest.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = XCTest.framework; path = Library/Frameworks/XCTest.framework; sourceTree = DEVELOPER_DIR; };
 		6003F5B7195388D20070C39A /* Tests-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "Tests-Info.plist"; sourceTree = "<group>"; };
 		6003F5B9195388D20070C39A /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
-		6003F5BB195388D20070C39A /* Tests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Tests.m; sourceTree = "<group>"; };
 		606FC2411953D9B200FFA9A0 /* Tests-Prefix.pch */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "Tests-Prefix.pch"; sourceTree = "<group>"; };
 		68071076903994EF11B50CE4 /* Pods-DHPaySDK_Example.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-DHPaySDK_Example.release.xcconfig"; path = "Target Support Files/Pods-DHPaySDK_Example/Pods-DHPaySDK_Example.release.xcconfig"; sourceTree = "<group>"; };
+		6DC911E5F8FE33322BB9B28D /* DHPayOrderTests.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = DHPayOrderTests.m; sourceTree = "<group>"; };
 		71719F9E1E33DC2100824A3D /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
-		7A64454D9FD5D33C5D806DB8 /* LICENSE */ = {isa = PBXFileReference; includeInIndex = 1; name = LICENSE; path = ../LICENSE; sourceTree = "<group>"; };
+		7A64454D9FD5D33C5D806DB8 /* LICENSE */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text; name = LICENSE; path = ../LICENSE; sourceTree = "<group>"; };
 		873B8AEA1B1F5CCA007FD442 /* Main.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = Main.storyboard; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
-		89FBED3EAD05E814EE3721BD /* DHPayResultTests.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = DHPayResultTests.m; path = DHPayResultTests.m; sourceTree = "<group>"; };
+		89FBED3EAD05E814EE3721BD /* DHPayResultTests.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = DHPayResultTests.m; sourceTree = "<group>"; };
 		B9CCD858559E5B7A4AD9CD85 /* Pods_DHPaySDK_Example.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_DHPaySDK_Example.framework; sourceTree = BUILT_PRODUCTS_DIR; };
-		C00F9F8E4DF0DC1D0AE40FB2 /* DHPaySDK.podspec */ = {isa = PBXFileReference; includeInIndex = 1; name = DHPaySDK.podspec; path = ../DHPaySDK.podspec; sourceTree = "<group>"; };
+		C00F9F8E4DF0DC1D0AE40FB2 /* DHPaySDK.podspec */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text; name = DHPaySDK.podspec; path = ../DHPaySDK.podspec; sourceTree = "<group>"; };
 		CE3C75032AEF3DC6CE4A5A89 /* Pods-DHPaySDK_Example.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-DHPaySDK_Example.debug.xcconfig"; path = "Target Support Files/Pods-DHPaySDK_Example/Pods-DHPaySDK_Example.debug.xcconfig"; sourceTree = "<group>"; };
 		D6310828888FBDB6A81CF0D0 /* Pods-DHPaySDK_Tests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-DHPaySDK_Tests.release.xcconfig"; path = "Target Support Files/Pods-DHPaySDK_Tests/Pods-DHPaySDK_Tests.release.xcconfig"; sourceTree = "<group>"; };
+		ED9C5FB75B7123320641D08A /* DHCredentialTests.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = DHCredentialTests.m; sourceTree = "<group>"; };
 		F7E4B80D1360FE1E38AB6987 /* Pods-DHPaySDK_Tests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-DHPaySDK_Tests.debug.xcconfig"; path = "Target Support Files/Pods-DHPaySDK_Tests/Pods-DHPaySDK_Tests.debug.xcconfig"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -161,9 +163,10 @@
 		6003F5B5195388D20070C39A /* Tests */ = {
 			isa = PBXGroup;
 			children = (
-				6003F5BB195388D20070C39A /* Tests.m */,
 				6003F5B6195388D20070C39A /* Supporting Files */,
 				89FBED3EAD05E814EE3721BD /* DHPayResultTests.m */,
+				ED9C5FB75B7123320641D08A /* DHCredentialTests.m */,
+				6DC911E5F8FE33322BB9B28D /* DHPayOrderTests.m */,
 			);
 			path = Tests;
 			sourceTree = "<group>";
@@ -196,7 +199,6 @@
 				F7E4B80D1360FE1E38AB6987 /* Pods-DHPaySDK_Tests.debug.xcconfig */,
 				D6310828888FBDB6A81CF0D0 /* Pods-DHPaySDK_Tests.release.xcconfig */,
 			);
-			name = Pods;
 			path = Pods;
 			sourceTree = "<group>";
 		};
@@ -251,6 +253,9 @@
 				LastUpgradeCheck = 0720;
 				ORGANIZATIONNAME = maxiao;
 				TargetAttributes = {
+					6003F589195388D20070C39A = {
+						DevelopmentTeam = 57SZ35YG6E;
+					};
 					6003F5AD195388D20070C39A = {
 						TestTargetID = 6003F589195388D20070C39A;
 					};
@@ -261,6 +266,7 @@
 			developmentRegion = English;
 			hasScannedForEncodings = 0;
 			knownRegions = (
+				English,
 				en,
 				Base,
 			);
@@ -377,8 +383,9 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				6003F5BC195388D20070C39A /* Tests.m in Sources */,
 				9BD34BD152753FE74DA4D5B1 /* DHPayResultTests.m in Sources */,
+				3518999E34C8F19C16ED4BD3 /* DHCredentialTests.m in Sources */,
+				F57427FD9FD5F3856E806151 /* DHPayOrderTests.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -498,6 +505,7 @@
 			baseConfigurationReference = CE3C75032AEF3DC6CE4A5A89 /* Pods-DHPaySDK_Example.debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				DEVELOPMENT_TEAM = 57SZ35YG6E;
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "DHPaySDK/DHPaySDK-Prefix.pch";
 				INFOPLIST_FILE = "DHPaySDK/DHPaySDK-Info.plist";
@@ -514,6 +522,7 @@
 			baseConfigurationReference = 68071076903994EF11B50CE4 /* Pods-DHPaySDK_Example.release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				DEVELOPMENT_TEAM = 57SZ35YG6E;
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "DHPaySDK/DHPaySDK-Prefix.pch";
 				INFOPLIST_FILE = "DHPaySDK/DHPaySDK-Info.plist";
