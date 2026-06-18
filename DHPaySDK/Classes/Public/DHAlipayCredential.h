@@ -6,7 +6,8 @@ NS_ASSUME_NONNULL_BEGIN
 
 @property (nonatomic, copy, readonly) NSString *orderString;
 
-- (instancetype)initWithOrderString:(NSString *)orderString NS_DESIGNATED_INITIALIZER;
+- (instancetype)initWithOrderString:(NSString *)orderString
+    NS_SWIFT_NAME(init(orderString:)) NS_DESIGNATED_INITIALIZER;
 - (instancetype)init NS_UNAVAILABLE;
 
 @property (nonatomic, assign, readonly) BOOL isValid;
