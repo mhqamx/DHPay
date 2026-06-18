@@ -1,0 +1,13 @@
+use_frameworks! :linkage => :static
+
+platform :ios, '15.0'
+
+target 'DHPaySDK_Example' do
+  pod 'DHPaySDK', :path => '../'
+
+  target 'DHPaySDK_Tests' do
+    inherit! :search_paths
+
+    
+  end
+end
