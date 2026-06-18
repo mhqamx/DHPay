@@ -7,13 +7,30 @@
 //
 
 #import "DHAppDelegate.h"
+#import <DHPaySDK/DHPaySDK.h>
 
 @implementation DHAppDelegate
 
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
 {
-    // Override point for customization after application launch.
+    // 真机测试时替换为真实微信 AppID 与 Universal Link
+    [DHPay registerWeChatAppId:@"wxYOUR_APPID" universalLink:@"https://your.domain/app/"];
     return YES;
+}
+
+// 微信/支付宝 App 跳回（自定义 scheme）
+- (BOOL)application:(UIApplication *)app openURL:(NSURL *)url
+            options:(NSDictionary<UIApplicationOpenURLOptionsKey, id> *)options
+{
+    return [DHPay handleOpenURL:url];
+}
+
+// 微信 Universal Link 跳回
+- (BOOL)application:(UIApplication *)application
+continueUserActivity:(NSUserActivity *)userActivity
+ restorationHandler:(void (^)(NSArray<id<UIUserActivityRestoring>> *))restorationHandler
+{
+    return [DHPay handleOpenURL:userActivity.webpageURL];
 }
 
 - (void)applicationWillResignActive:(UIApplication *)application

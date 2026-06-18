@@ -1,24 +1,74 @@
 # DHPaySDK
 
-[![CI Status](https://img.shields.io/travis/maxiao/DHPaySDK.svg?style=flat)](https://travis-ci.org/maxiao/DHPaySDK)
-[![Version](https://img.shields.io/cocoapods/v/DHPaySDK.svg?style=flat)](https://cocoapods.org/pods/DHPaySDK)
-[![License](https://img.shields.io/cocoapods/l/DHPaySDK.svg?style=flat)](https://cocoapods.org/pods/DHPaySDK)
-[![Platform](https://img.shields.io/cocoapods/p/DHPaySDK.svg?style=flat)](https://cocoapods.org/pods/DHPaySDK)
+封装微信支付、支付宝官方 SDK 的 iOS 收银台 SDK。最低 iOS 15.0，OC / Swift 通用。
 
-## Example
+一次 `pod install` 即带齐微信（WechatOpenSDK-XCFramework）、支付宝（AlipaySDK-iOS）官方 SDK，无需分别集成。
 
-To run the example project, clone the repo, and run `pod install` from the Example directory first.
+## 特性
 
-## Requirements
+- **统一收银台**：底部半屏（iOS 15 `UISheetPresentationController`），显示金额 + 渠道选项 + 确认支付。
+- **底层透传**：也可不弹收银台，直接指定渠道发起支付。
+- **OC / Swift 双向兼容**：`NS_ASSUME_NONNULL` / `NS_ENUM` / `NS_SWIFT_NAME` 全程适配。
+- **不碰后端**：SDK 不请求任何服务端，只消费接入方服务端已签好的渠道凭据。
 
-## Installation
-
-DHPaySDK is available through [CocoaPods](https://cocoapods.org). To install
-it, simply add the following line to your Podfile:
+## 安装
 
 ```ruby
 pod 'DHPaySDK'
 ```
+
+## 配置（Info.plist）
+
+- `LSApplicationQueriesSchemes` 添加：`weixin`、`weixinULAPI`、`alipay`、`alipays`
+- URL Types 添加：微信 AppID（如 `wxXXXX`）、支付宝回跳 scheme（如 `ap2021XXXX` 或自定义）
+- 微信需配置 Universal Links 关联域名
+
+## 接入
+
+App 启动时注册微信，并转发回调（见 `Example/DHPaySDK/DHAppDelegate.m`）：
+
+```objc
+[DHPay registerWeChatAppId:@"wxXXXX" universalLink:@"https://your.domain/app/"];
+
+// openURL / continueUserActivity 中：
+return [DHPay handleOpenURL:url];
+```
+
+## 使用
+
+### 收银台支付（Swift）
+
+```swift
+let order = DHPayOrder()
+order.displayTitle = "商品名"
+order.displayAmount = "¥0.01"
+order.wechatCredential = DHWeChatCredential(
+    partnerId: "...", prepayId: "...", nonceStr: "...",
+    timeStamp: "...", package: "Sign=WXPay", sign: "...")
+order.alipayCredential = DHAlipayCredential(orderString: "服务端签好的订单串")
+
+DHPay.pay(order: order, from: self) { result in
+    // result.status: .success / .failure / .cancel
+}
+```
+
+### 底层透传（不弹收银台）
+
+```swift
+DHPay.pay(channel: .alipay,
+          credential: DHAlipayCredential(orderString: "...")) { result in }
+```
+
+凭据由**接入方服务端**调用微信/支付宝下单接口生成，SDK 不请求任何后端。
+
+## 重要
+
+客户端返回的结果仅供 UI 跳转参考，**最终支付结果以你服务端的异步通知 / 查单为准**。
+
+## Example
+
+clone 仓库后，在 `Example/` 目录执行 `pod install`，打开 `DHPaySDK.xcworkspace` 运行。
+真机测试见 `docs/manual-test-checklist.md`。
 
 ## Author
 

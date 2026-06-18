@@ -25,6 +25,7 @@
 		873B8AEB1B1F5CCA007FD442 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 873B8AEA1B1F5CCA007FD442 /* Main.storyboard */; };
 		9BD34BD152753FE74DA4D5B1 /* DHPayResultTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 89FBED3EAD05E814EE3721BD /* DHPayResultTests.m */; };
 		CF53EC321897665805C2199B /* Pods_DHPaySDK_Example.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B9CCD858559E5B7A4AD9CD85 /* Pods_DHPaySDK_Example.framework */; };
+		D8E60FB974A91C80EBF9E296 /* DHSwiftExample.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B7A96954DF17449EEA3B716 /* DHSwiftExample.swift */; };
 		F57427FD9FD5F3856E806151 /* DHPayOrderTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 6DC911E5F8FE33322BB9B28D /* DHPayOrderTests.m */; };
 /* End PBXBuildFile section */
 
@@ -65,6 +66,7 @@
 		7A64454D9FD5D33C5D806DB8 /* LICENSE */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text; name = LICENSE; path = ../LICENSE; sourceTree = "<group>"; };
 		873B8AEA1B1F5CCA007FD442 /* Main.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = Main.storyboard; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
 		89FBED3EAD05E814EE3721BD /* DHPayResultTests.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = DHPayResultTests.m; sourceTree = "<group>"; };
+		8B7A96954DF17449EEA3B716 /* DHSwiftExample.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DHSwiftExample.swift; sourceTree = "<group>"; };
 		B9CCD858559E5B7A4AD9CD85 /* Pods_DHPaySDK_Example.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_DHPaySDK_Example.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		C00F9F8E4DF0DC1D0AE40FB2 /* DHPaySDK.podspec */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text; name = DHPaySDK.podspec; path = ../DHPaySDK.podspec; sourceTree = "<group>"; };
 		CE3C75032AEF3DC6CE4A5A89 /* Pods-DHPaySDK_Example.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-DHPaySDK_Example.debug.xcconfig"; path = "Target Support Files/Pods-DHPaySDK_Example/Pods-DHPaySDK_Example.debug.xcconfig"; sourceTree = "<group>"; };
@@ -144,6 +146,7 @@
 				71719F9D1E33DC2100824A3D /* LaunchScreen.storyboard */,
 				6003F5A8195388D20070C39A /* Images.xcassets */,
 				6003F594195388D20070C39A /* Supporting Files */,
+				8B7A96954DF17449EEA3B716 /* DHSwiftExample.swift */,
 			);
 			name = "Example for DHPaySDK";
 			path = DHPaySDK;
@@ -376,6 +379,7 @@
 				6003F59E195388D20070C39A /* DHAppDelegate.m in Sources */,
 				6003F5A7195388D20070C39A /* DHViewController.m in Sources */,
 				6003F59A195388D20070C39A /* main.m in Sources */,
+				D8E60FB974A91C80EBF9E296 /* DHSwiftExample.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -504,7 +508,9 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = CE3C75032AEF3DC6CE4A5A89 /* Pods-DHPaySDK_Example.debug.xcconfig */;
 			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = NO;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_ENABLE_MODULES = YES;
 				DEVELOPMENT_TEAM = 57SZ35YG6E;
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "DHPaySDK/DHPaySDK-Prefix.pch";
@@ -512,7 +518,7 @@
 				MODULE_NAME = ExampleApp;
 				PRODUCT_BUNDLE_IDENTIFIER = "org.cocoapods.demo.${PRODUCT_NAME:rfc1034identifier}";
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				SWIFT_VERSION = 4.0;
+				SWIFT_VERSION = 5.0;
 				WRAPPER_EXTENSION = app;
 			};
 			name = Debug;
@@ -521,7 +527,9 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 68071076903994EF11B50CE4 /* Pods-DHPaySDK_Example.release.xcconfig */;
 			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = NO;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_ENABLE_MODULES = YES;
 				DEVELOPMENT_TEAM = 57SZ35YG6E;
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "DHPaySDK/DHPaySDK-Prefix.pch";
@@ -529,7 +537,7 @@
 				MODULE_NAME = ExampleApp;
 				PRODUCT_BUNDLE_IDENTIFIER = "org.cocoapods.demo.${PRODUCT_NAME:rfc1034identifier}";
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				SWIFT_VERSION = 4.0;
+				SWIFT_VERSION = 5.0;
 				WRAPPER_EXTENSION = app;
 			};
 			name = Release;
