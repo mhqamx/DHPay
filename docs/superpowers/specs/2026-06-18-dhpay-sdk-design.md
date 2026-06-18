@@ -2,7 +2,7 @@
 
 - 日期：2026-06-18
 - 状态：已评审通过，待实现
-- 平台：iOS（Objective-C 内核，OC/Swift 双向兼容）
+- 平台：iOS 15.0+（Objective-C 内核，OC/Swift 双向兼容）
 
 ## 1. 背景与目标
 
@@ -184,6 +184,7 @@ App: DHPay.pay(order, from, completion)
 
 ## 8. 分发与依赖
 
+- 最低部署版本：iOS 15.0（`podspec` 的 `deployment_target` 与 Demo 工程均设为 15.0）。
 - CocoaPods，`DHPaySDK.podspec` 依赖 `WechatOpenSDK-XCFramework` 与 `AlipaySDK-iOS`。
 - 接入方 `pod 'DHPaySDK'` 一行带全官方 SDK。
 - 接入方仍需按官方要求配置 Info.plist：`LSApplicationQueriesSchemes`（weixin/alipay 等）、URL Types（微信 AppID scheme）、微信 Universal Links 关联域名。这些写进 README 接入步骤。
