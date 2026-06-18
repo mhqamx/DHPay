@@ -8,6 +8,19 @@ target 'DHPaySDK_Example' do
   target 'DHPaySDK_Tests' do
     inherit! :search_paths
 
-    
+
+  end
+end
+
+# 微信/支付宝 XCFramework 均含 arm64 模拟器切片，但 CocoaPods 会多余地注入
+# EXCLUDED_ARCHS[sdk=iphonesimulator*] = arm64，导致 Apple Silicon 上模拟器无可用架构、
+# xcodebuild 过滤掉所有 arm64 模拟器 destination。这里统一清除，恢复模拟器构建/测试能力。
+post_install do |installer|
+  # 直接清除生成的 xcconfig 中的 EXCLUDED_ARCHS 行（build_settings 改动不会回写已生成的 xcconfig）。
+  support_dir = File.join(installer.sandbox.root, 'Target Support Files')
+  Dir.glob(File.join(support_dir, '**', '*.xcconfig')).each do |path|
+    lines = File.readlines(path)
+    kept = lines.reject { |l| l =~ /^EXCLUDED_ARCHS\[sdk=iphonesimulator\*\]/ }
+    File.write(path, kept.join) if kept.length != lines.length
   end
 end
