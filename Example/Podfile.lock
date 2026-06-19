@@ -1,0 +1,27 @@
+PODS:
+  - AlipaySDK-iOS (15.8.30)
+  - DHPaySDK (0.1.0):
+    - AlipaySDK-iOS
+    - WechatOpenSDK-XCFramework
+  - WechatOpenSDK-XCFramework (2.0.5)
+
+DEPENDENCIES:
+  - DHPaySDK (from `../`)
+
+SPEC REPOS:
+  trunk:
+    - AlipaySDK-iOS
+    - WechatOpenSDK-XCFramework
+
+EXTERNAL SOURCES:
+  DHPaySDK:
+    :path: "../"
+
+SPEC CHECKSUMS:
+  AlipaySDK-iOS: 913a1df564c64798903e71cf3d63141d9e1904d2
+  DHPaySDK: b2ee62a06b79d4e4b392d9a1a077bb448724c5cf
+  WechatOpenSDK-XCFramework: ff342ae616bb86df3d236aca38059dfd4bc4a949
+
+PODFILE CHECKSUM: 648750096f360d0b1fde8f4bc75d73954b38fb39
+
+COCOAPODS: 1.16.2
