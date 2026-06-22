@@ -64,6 +64,16 @@
     return YES;
 }
 
+- (BOOL)handleUserActivity:(NSUserActivity *)userActivity {
+    if (self.pendingCompletion == nil) return NO;
+    __weak typeof(self) weakSelf = self;
+    [[AlipaySDK defaultService] handleOpenUniversalLink:userActivity
+                                        standbyCallback:^(NSDictionary *resultDic) {
+        [weakSelf finishWithResultDic:resultDic];
+    }];
+    return YES;
+}
+
 - (void)finishWithResultDic:(NSDictionary *)resultDic {
     DHPayCompletion completion = self.pendingCompletion;
     self.pendingCompletion = nil;

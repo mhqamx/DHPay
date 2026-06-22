@@ -50,6 +50,10 @@
     return [WXApi handleOpenURL:url delegate:self];
 }
 
+- (BOOL)handleUserActivity:(NSUserActivity *)userActivity {
+    return [WXApi handleOpenUniversalLink:userActivity delegate:self];
+}
+
 #pragma mark - WXApiDelegate
 
 - (void)onResp:(BaseResp *)resp {

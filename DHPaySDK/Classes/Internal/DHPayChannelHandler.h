@@ -9,6 +9,7 @@ NS_ASSUME_NONNULL_BEGIN
 /// credential 为对应渠道的凭据对象（DHWeChatCredential / DHAlipayCredential）。
 - (void)payWithCredential:(id)credential completion:(DHPayCompletion)completion;
 - (BOOL)handleOpenURL:(NSURL *)url;
+- (BOOL)handleUserActivity:(NSUserActivity *)userActivity;
 @end
 
 NS_ASSUME_NONNULL_END
