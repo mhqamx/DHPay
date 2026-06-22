@@ -30,6 +30,14 @@
 @end
 
 
+@interface DHPay ()
+
++ (void)dh_payWithChannel:(DHPayChannel)channel
+               credential:(id)credential
+               completion:(DHPayCompletion)completion;
+
+@end
+
 @implementation DHPay
 
 + (void)registerWeChatAppId:(NSString *)appId universalLink:(NSString *)universalLink {
@@ -44,6 +52,9 @@
     BOOL alipayInstalled = [mgr.alipayHandler isAvailable];
     NSArray<NSNumber *> *channels = [order availableChannelsWithWeChatInstalled:wechatInstalled
                                                               alipayInstalled:alipayInstalled];
+    NSLog(@"[DHPay] payWithOrder: wechatInstalled=%d alipayInstalled=%d wechatValid=%d alipayValid=%d channels.count=%lu",
+          wechatInstalled, alipayInstalled, order.wechatCredential.isValid, order.alipayCredential.isValid,
+          (unsigned long)channels.count);
     if (channels.count == 0) {
         completion([DHPayResult resultWithStatus:DHPayResultStatusFailure
                                          channel:DHPayChannelWeChat
@@ -62,7 +73,7 @@
     cashier.onConfirm = ^(DHPayChannel channel) {
         paid = YES;
         id credential = (channel == DHPayChannelWeChat) ? order.wechatCredential : order.alipayCredential;
-        [self payWithChannel:channel credential:credential completion:completion];
+        [self dh_payWithChannel:channel credential:credential completion:completion];
     };
     cashier.onCancel = ^{
         if (!paid) {
@@ -72,12 +83,15 @@
                                              rawCode:nil]);
         }
     };
-    [vc presentViewController:cashier animated:YES completion:nil];
+    NSLog(@"[DHPay] 准备弹出收银台 present from vc=%@", vc);
+    [vc presentViewController:cashier animated:YES completion:^{
+        NSLog(@"[DHPay] 收银台已 present");
+    }];
 }
 
-+ (void)payWithChannel:(DHPayChannel)channel
-            credential:(id)credential
-            completion:(DHPayCompletion)completion {
++ (void)dh_payWithChannel:(DHPayChannel)channel
+               credential:(id)credential
+               completion:(DHPayCompletion)completion {
     DHPayManager *mgr = [DHPayManager shared];
     id<DHPayChannelHandler> handler = [mgr handlerForChannel:channel];
     mgr.activeHandler = handler;
@@ -95,6 +109,16 @@
     // 无活跃 handler 时，尝试两个 handler（兜底）
     if ([mgr.wechatHandler handleOpenURL:url]) return YES;
     if ([mgr.alipayHandler handleOpenURL:url]) return YES;
+    return NO;
+}
+
++ (BOOL)handleUserActivity:(NSUserActivity *)userActivity {
+    DHPayManager *mgr = [DHPayManager shared];
+    if (mgr.activeHandler && [mgr.activeHandler handleUserActivity:userActivity]) {
+        return YES;
+    }
+    if ([mgr.wechatHandler handleUserActivity:userActivity]) return YES;
+    if ([mgr.alipayHandler handleUserActivity:userActivity]) return YES;
     return NO;
 }
 

@@ -19,10 +19,6 @@
 - [ ] 取消→Cancel(6001)
 - [ ] 从支付宝跳回经 handleOpenURL 正常回调
 
-## 底层透传 API
-- [ ] DHPay.pay(channel:credential:) 直接拉起对应渠道，不弹收银台
-- [ ] 传错 credential 类型 → Failure（参数无效）
-
 ## OC/Swift
 - [ ] OC 示例调用正常
 - [ ] Swift 示例调用正常（方法名 pay(order:from:)、init(orderString:) 等桥接正确）

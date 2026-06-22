@@ -15,9 +15,5 @@ import DHPaySDK
         DHPay.pay(order: order, from: vc) { result in
             print("Swift 支付结果 status=\(result.status.rawValue) channel=\(result.channel.rawValue) raw=\(result.rawCode ?? "")")
         }
-
-        // 底层透传示例
-        DHPay.pay(channel: .alipay,
-                  credential: DHAlipayCredential(orderString: "ALIPAY_ORDER_STRING")) { _ in }
     }
 }
