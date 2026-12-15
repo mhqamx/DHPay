@@ -20,6 +20,7 @@ let package = Package(
             name: "DHPayLink",
             dependencies: ["WechatOpenSDK", "AlipaySDK"],
             path: "Support",
+            resources: [.copy("PrivacyInfo.xcprivacy")],
             linkerSettings: [
                 .linkedFramework("UIKit"), .linkedFramework("Foundation"),
                 .linkedFramework("Security"), .linkedFramework("CFNetwork"),

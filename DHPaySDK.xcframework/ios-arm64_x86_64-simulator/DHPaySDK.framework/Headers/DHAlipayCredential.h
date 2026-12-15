@@ -2,6 +2,7 @@
 
 NS_ASSUME_NONNULL_BEGIN
 
+NS_SWIFT_SENDABLE
 @interface DHAlipayCredential : NSObject
 
 @property (nonatomic, copy, readonly) NSString *orderString;

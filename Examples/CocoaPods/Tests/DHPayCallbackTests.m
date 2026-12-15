@@ -10,6 +10,34 @@
     XCTAssertTrue([DHPay respondsToSelector:@selector(handleUserActivity:)]);
 }
 
+- (void)testBundlesPrivacyManifest {
+    NSBundle *main = NSBundle.mainBundle;
+    NSMutableArray<NSString *> *candidates = [NSMutableArray array];
+    NSString *rootManifest = [main pathForResource:@"PrivacyInfo" ofType:@"xcprivacy"];
+    if (rootManifest.length) [candidates addObject:rootManifest];
+    for (NSString *bundleName in @[@"DHPaySDKPrivacy", @"DHPay_DHPayLink"]) {
+        NSString *bundlePath = [main pathForResource:bundleName ofType:@"bundle"];
+        if (!bundlePath.length) continue;
+        NSString *manifestPath = [[NSBundle bundleWithPath:bundlePath] pathForResource:@"PrivacyInfo" ofType:@"xcprivacy"];
+        if (manifestPath.length) [candidates addObject:manifestPath];
+    }
+    NSDictionary *manifest = nil;
+    for (NSString *path in candidates) {
+        manifest = [NSDictionary dictionaryWithContentsOfFile:path];
+        if (manifest) break;
+    }
+    XCTAssertNotNil(manifest);
+    NSArray<NSDictionary *> *apis = manifest[@"NSPrivacyAccessedAPITypes"];
+    BOOL hasUserDefaultsReason = NO;
+    for (NSDictionary *entry in apis) {
+        if ([entry[@"NSPrivacyAccessedAPIType"] isEqualToString:@"NSPrivacyAccessedAPICategoryUserDefaults"] &&
+            [entry[@"NSPrivacyAccessedAPITypeReasons"] containsObject:@"CA92.1"]) {
+            hasUserDefaultsReason = YES;
+        }
+    }
+    XCTAssertTrue(hasUserDefaultsReason);
+}
+
 
 - (void)testUnrelatedCallbacksAreNotClaimed {
     XCTAssertFalse([DHPay handleOpenURL:[NSURL URLWithString:@"dhpaydemococoapods://safepay"]]);
