@@ -1,0 +1,6 @@
+framework module DHPaySDK {
+  umbrella header "DHPaySDK-umbrella.h"
+
+  export *
+  module * { export * }
+}

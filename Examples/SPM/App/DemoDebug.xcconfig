@@ -1,0 +1,5 @@
+// 仅本机 Debug 可覆盖渠道配置，交付包使用占位值。
+DH_WECHAT_APP_ID = wxdemo
+DH_WECHAT_LINK =
+DH_ALIPAY_SCHEME = dhpaydemospm
+#include? "../LocalPayment.xcconfig"

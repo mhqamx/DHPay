@@ -1,82 +1,53 @@
-# DHPaySDK
+# DHPaySDK for iOS
 
-封装微信支付、支付宝官方 SDK 的 iOS 收银台 SDK。最低 iOS 15.0，OC / Swift 通用。
+当前版本为 0.2.0，支持 iOS 15.0 及以上版本。应用使用服务端签名的订单直接调起微信或支付宝。SDK 采用静态 XCFramework 交付，包含真机 arm64 和模拟器 arm64、x86_64 切片。
 
-一次 `pod install` 即带齐微信（WechatOpenSDK-XCFramework）、支付宝（AlipaySDK-iOS）官方 SDK，无需分别集成。
+请下载并使用浏览器打开 [iOS 接入指南](docs/DHPaySDK-iOS.html)，查看应用参数、关联域名、Objective-C 和 Swift 示例及回调处理。
 
-## 特性
+## 运行示例
 
-- **统一收银台**：底部半屏（iOS 15 `UISheetPresentationController`），显示金额 + 渠道选项 + 确认支付。
-- **底层透传**：也可不弹收银台，直接指定渠道发起支付。
-- **OC / Swift 双向兼容**：`NS_ASSUME_NONNULL` / `NS_ENUM` / `NS_SWIFT_NAME` 全程适配。
-- **不碰后端**：SDK 不请求任何服务端，只消费接入方服务端已签好的渠道凭据。
+| 目录 | 打开文件与 Scheme | 离线交付包 | 从 GitHub 克隆后 |
+| --- | --- | --- | --- |
+| [CocoaPods](Examples/CocoaPods/) | DHPayCocoaPods.xcworkspace · DHPayCocoaPods | 已安装本地二进制 Pod | 在本目录执行 `pod install` |
+| [Vendor](Examples/Vendor/) | DHPayVendor.xcodeproj · DHPayVendor | Frameworks 已包含依赖 | 在本目录执行 `bash prepare.sh` 获取微信官方依赖 |
+| [SPM](Examples/SPM/) | DHPaySPM.xcodeproj · DHPaySPM | 使用本地 DHPay 包 | Xcode 自动解析 GitHub 版本及微信官方依赖 |
 
-## 安装
+离线交付包内的三个目录可分别复制。选择任一工程和 iPhone 模拟器，按 ⌘R 运行。每个工程使用独立的 Bundle ID。工程内的 `App/DHViewController.m` 负责发起支付，`App/DHAppDelegate.m` 处理注册与回跳，`App/DHSwiftExample.swift` 为 Swift 调用示例。
+
+- **离线模拟**可验证两种渠道的成功、取消、失败和待确认状态。
+- **假单跳转**使用无效签名调用支付接口，仅供真机验证应用跳转。支付平台可能提示订单或签名错误。
+- **签名订单**需业务服务端提供有效支付凭据，可能产生实际交易。以业务服务端验签、查单结果为准。
+
+真机运行请先选择签名团队、设置实际 Bundle ID，并在工程文件同级新建 `LocalPayment.xcconfig`。该文件仅供 Debug 使用。微信支付还需配置 Associated Domains 和域名关联文件。不要让多个安装包共用回跳 Scheme。
+
+```xcconfig
+DH_WECHAT_APP_ID[sdk=iphoneos*] = wxYOUR_APP_ID
+DH_WECHAT_LINK[sdk=iphoneos*] = https:/$()/pay.example.com/wx/
+DH_ALIPAY_SCHEME[sdk=iphoneos*] = yourappalipay
+```
+
+## 集成方式
+
+以下三种方式任选一种，避免重复链接同一个支付 SDK。微信 OpenSDK 为 2.0.5，支付宝 SDK 为 15.8.30。
+
+### CocoaPods
 
 ```ruby
-pod 'DHPaySDK', :git => 'https://github.com/mhqamx/DHPay.git', :tag => '0.1.0'
+pod 'DHPaySDK', :git => 'https://github.com/mhqamx/DHPay.git', :tag => '0.2.0'
 ```
 
-如果暂未使用 tag，也可以临时指定 `:branch => 'main'`。Pod 会自动拉取 `WechatOpenSDK-XCFramework` 和 `AlipaySDK-iOS`，但 App 自身的 URL Types、白名单和 Universal Links 仍需由接入方配置。
+使用本地二进制 Pod 时，将根目录的 `DHPaySDK.xcframework`、`DHPaySDK.podspec`、`LICENSE` 放到宿主应用的 `Vendor/DHPaySDK/`，改用 `pod 'DHPaySDK', :path => 'Vendor/DHPaySDK'`。参考 [Podfile](Examples/CocoaPods/Podfile) 合并 post_install 设置，执行 `pod install` 并打开工作区。
 
-## 配置（Info.plist）
+### Vendor
 
-- `LSApplicationQueriesSchemes` 添加：`weixin`、`weixinULAPI`、`alipay`、`alipays`
-- URL Types 添加：微信 AppID（如 `wxXXXX`）、支付宝回跳 scheme（如 `ap2021XXXX` 或自定义）
-- 微信需配置 Associated Domains，例如 `applinks:your.domain`
+将示例的 `Frameworks/` 中三个 XCFramework 添加至应用 Target，选择 Do Not Embed。将 `AlipaySDK.bundle` 添加到 Copy Bundle Resources。系统库和链接设置见接入指南。
 
-## 接入
+### Swift Package Manager
 
-App 启动时注册微信，并转发回调（见 `Example/DHPaySDK/DHAppDelegate.m`）：
+Xcode → File → Add Package Dependencies，填写 `https://github.com/mhqamx/DHPay.git`，选择 Exact Version 0.2.0 和产品 `DHPaySDK`。离线集成可选择 Add Local，指定交付包中的 `Examples/SPM/DHPay`。
 
-```objc
-[DHPay registerWeChatAppId:@"wxXXXX" universalLink:@"https://your.domain/app/"];
+将包目录中的 `Resources/AlipaySDK.bundle` 复制至宿主应用，加入 Copy Bundle Resources。Other Linker Flags 保留 `$(inherited)` 并添加 `-ObjC`。示例工程已配置以上两项。业务代码使用 `import DHPaySDK` 或 `#import <DHPaySDK/DHPaySDK.h>`。
 
-// openURL / continueUserActivity 中：
-return [DHPay handleOpenURL:url];
-return [DHPay handleUserActivity:userActivity];
-```
+## 第三方组件
 
-## 使用
-
-### 收银台支付（Swift）
-
-```swift
-let order = DHPayOrder()
-order.displayTitle = "商品名"
-order.displayAmount = "¥0.01"
-order.wechatCredential = DHWeChatCredential(
-    partnerId: "...", prepayId: "...", nonceStr: "...",
-    timeStamp: "...", package: "Sign=WXPay", sign: "...")
-order.alipayCredential = DHAlipayCredential(orderString: "服务端签好的订单串")
-
-DHPay.pay(order: order, from: self) { result in
-    // result.status: .success / .failure / .cancel
-}
-```
-
-### 底层透传（不弹收银台）
-
-```swift
-DHPay.pay(channel: .alipay,
-          credential: DHAlipayCredential(orderString: "...")) { result in }
-```
-
-凭据由**接入方服务端**调用微信/支付宝下单接口生成，SDK 不请求任何后端。
-
-## 重要
-
-客户端返回的结果仅供 UI 跳转参考，**最终支付结果以你服务端的异步通知 / 查单为准**。
-
-## Example
-
-clone 仓库后，在 `Example/` 目录执行 `pod install`，打开 `DHPaySDK.xcworkspace` 运行。
-真机测试见 `docs/manual-test-checklist.md`。
-
-## Author
-
-maxiao, supermax932016@gmail.com
-
-## License
-
-DHPaySDK is available under the MIT license. See the LICENSE file for more info.
+微信 OpenSDK 由腾讯提供。GitHub 版使用微信官方下载地址并校验 SHA-256。支付宝 SDK 由 Antfin 提供，保留其 MIT 许可。SPM 使用支付宝官方目标文件生成的静态库，支付宝资源随示例单独提供。第三方组件适用各自的许可条款。

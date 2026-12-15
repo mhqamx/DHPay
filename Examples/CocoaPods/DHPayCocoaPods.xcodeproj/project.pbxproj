@@ -1,0 +1,483 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		06B21008F7F2BE24D85C78A2 /* DHViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 920E0BB76CC9512ABA0B96FA /* DHViewController.m */; };
+		2DE38001D3B1C5803CA9F3AA /* DHPayCallbackTests.m in Sources */ = {isa = PBXBuildFile; fileRef = AC5984A5B33C516752374EB9 /* DHPayCallbackTests.m */; };
+		37C30D3925DB22925A1BEC78 /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 7B85EA96C19B09EF7CA77CF4 /* main.m */; };
+		381AEE31603C71E9CDD520EA /* DHMockOrder.m in Sources */ = {isa = PBXBuildFile; fileRef = 9FF51D87CF114F70090F60FB /* DHMockOrder.m */; };
+		4A63E5CE7FB7507FFB2F933B /* 支付宝.png in Resources */ = {isa = PBXBuildFile; fileRef = E69566C34510298786BFE641 /* 支付宝.png */; };
+		5A106C9715EFC6EE4B186AFF /* DHAppDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = CFFC4B147CF1678DFB7C603B /* DHAppDelegate.m */; };
+		5B24F87C6B3437118140720D /* DHPayResultTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 9FA9FA887805674AB6B78E8A /* DHPayResultTests.m */; };
+		7701E01D465EF70C7E1EA56F /* 微信.png in Resources */ = {isa = PBXBuildFile; fileRef = 84FC7A49BAE8C7359BB0F405 /* 微信.png */; };
+		7D59052C090D540A1CEB9ACC /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 2688C9A0704CE072A72A8A09 /* Images.xcassets */; };
+		92327D9C804B9D6DA648A4F3 /* DHCredentialTests.m in Sources */ = {isa = PBXBuildFile; fileRef = A7AB66C56EE61643EC9E23AF /* DHCredentialTests.m */; };
+		C2EB94A443300B7C4B796E92 /* DHSwiftExample.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8EE7D0D0D13C6E54AF5E8CA /* DHSwiftExample.swift */; };
+		CEE99C8933273E7C8E652491 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 09829E99BEBF8E56F9B46BC3 /* LaunchScreen.storyboard */; };
+		EC0A0B3D18C7F4B8BC38471F /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 91F7088679C171D340D5C1AD /* Main.storyboard */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		1D7336B4C8F4582C23AD5949 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 170FA33BE86AA858631E5772 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = EC4FF2DC2BFC0E9D385F2829;
+			remoteInfo = DHPayCocoaPods;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		1CEE7957CB1E834A3E2BE479 /* DHAppDelegate.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DHAppDelegate.h; sourceTree = "<group>"; };
+		21BD01909B5F7E1070B870E6 /* DHViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DHViewController.h; sourceTree = "<group>"; };
+		2688C9A0704CE072A72A8A09 /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Images.xcassets; sourceTree = "<group>"; };
+		79CC1FEFD698D0A7CB226F47 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
+		7B85EA96C19B09EF7CA77CF4 /* main.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = main.m; sourceTree = "<group>"; };
+		84FC7A49BAE8C7359BB0F405 /* 微信.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "微信.png"; sourceTree = "<group>"; };
+		920E0BB76CC9512ABA0B96FA /* DHViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = DHViewController.m; sourceTree = "<group>"; };
+		9FA9FA887805674AB6B78E8A /* DHPayResultTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = DHPayResultTests.m; sourceTree = "<group>"; };
+		9FF51D87CF114F70090F60FB /* DHMockOrder.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = DHMockOrder.m; sourceTree = "<group>"; };
+		A7AB66C56EE61643EC9E23AF /* DHCredentialTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = DHCredentialTests.m; sourceTree = "<group>"; };
+		A8EE7D0D0D13C6E54AF5E8CA /* DHSwiftExample.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DHSwiftExample.swift; sourceTree = "<group>"; };
+		A998A50610D00025729F53A3 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
+		AC5984A5B33C516752374EB9 /* DHPayCallbackTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = DHPayCallbackTests.m; sourceTree = "<group>"; };
+		C9C0080418A4D07F54A2CA5E /* DHPayCocoaPodsTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = DHPayCocoaPodsTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		CFFC4B147CF1678DFB7C603B /* DHAppDelegate.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = DHAppDelegate.m; sourceTree = "<group>"; };
+		E69566C34510298786BFE641 /* 支付宝.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "支付宝.png"; sourceTree = "<group>"; };
+		ECFD8C43CA62337E47B0C0AA /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		EDE96E4FAE6791C37CB2A90E /* DHPayCocoaPods.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = DHPayCocoaPods.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		F75E15ECB3578D332CED0F58 /* DHMockOrder.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DHMockOrder.h; sourceTree = "<group>"; };
+		F8B771706E8B254F04E0D197 /* DemoDebug.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = DemoDebug.xcconfig; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		782B6EAC50CB7681AED16603 /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				A7AB66C56EE61643EC9E23AF /* DHCredentialTests.m */,
+				AC5984A5B33C516752374EB9 /* DHPayCallbackTests.m */,
+				9FA9FA887805674AB6B78E8A /* DHPayResultTests.m */,
+			);
+			path = Tests;
+			sourceTree = "<group>";
+		};
+		8CE40F31AB8B7EC76FFA3A87 = {
+			isa = PBXGroup;
+			children = (
+				FB39B45F6178AE95C74998CA /* App */,
+				782B6EAC50CB7681AED16603 /* Tests */,
+				A4408EB6D8033E84847E228C /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		A4408EB6D8033E84847E228C /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				EDE96E4FAE6791C37CB2A90E /* DHPayCocoaPods.app */,
+				C9C0080418A4D07F54A2CA5E /* DHPayCocoaPodsTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		CCB19F20771EF1017DE05A90 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				84FC7A49BAE8C7359BB0F405 /* 微信.png */,
+				E69566C34510298786BFE641 /* 支付宝.png */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		FB39B45F6178AE95C74998CA /* App */ = {
+			isa = PBXGroup;
+			children = (
+				F8B771706E8B254F04E0D197 /* DemoDebug.xcconfig */,
+				1CEE7957CB1E834A3E2BE479 /* DHAppDelegate.h */,
+				CFFC4B147CF1678DFB7C603B /* DHAppDelegate.m */,
+				F75E15ECB3578D332CED0F58 /* DHMockOrder.h */,
+				9FF51D87CF114F70090F60FB /* DHMockOrder.m */,
+				A8EE7D0D0D13C6E54AF5E8CA /* DHSwiftExample.swift */,
+				21BD01909B5F7E1070B870E6 /* DHViewController.h */,
+				920E0BB76CC9512ABA0B96FA /* DHViewController.m */,
+				2688C9A0704CE072A72A8A09 /* Images.xcassets */,
+				ECFD8C43CA62337E47B0C0AA /* Info.plist */,
+				7B85EA96C19B09EF7CA77CF4 /* main.m */,
+				09829E99BEBF8E56F9B46BC3 /* LaunchScreen.storyboard */,
+				91F7088679C171D340D5C1AD /* Main.storyboard */,
+				CCB19F20771EF1017DE05A90 /* Resources */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		507304D0C508DA0CCF81ED1A /* DHPayCocoaPodsTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 910F07E0220C9F5FB18121B1 /* Build configuration list for PBXNativeTarget "DHPayCocoaPodsTests" */;
+			buildPhases = (
+				C4CACEDC6D395B4DF4578D44 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				3CBABDFB11AE23893BCD238B /* PBXTargetDependency */,
+			);
+			name = DHPayCocoaPodsTests;
+			packageProductDependencies = (
+			);
+			productName = DHPayCocoaPodsTests;
+			productReference = C9C0080418A4D07F54A2CA5E /* DHPayCocoaPodsTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		EC4FF2DC2BFC0E9D385F2829 /* DHPayCocoaPods */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 31B7F694D93A66BFB5A2B023 /* Build configuration list for PBXNativeTarget "DHPayCocoaPods" */;
+			buildPhases = (
+				B880347C8696BB3964F286A3 /* Sources */,
+				973A998AF7ACB7A3CFD7A10E /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = DHPayCocoaPods;
+			packageProductDependencies = (
+			);
+			productName = DHPayCocoaPods;
+			productReference = EDE96E4FAE6791C37CB2A90E /* DHPayCocoaPods.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		170FA33BE86AA858631E5772 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+				};
+			};
+			buildConfigurationList = E93365E88760978E1B93767C /* Build configuration list for PBXProject "DHPayCocoaPods" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 8CE40F31AB8B7EC76FFA3A87;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = A4408EB6D8033E84847E228C /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				EC4FF2DC2BFC0E9D385F2829 /* DHPayCocoaPods */,
+				507304D0C508DA0CCF81ED1A /* DHPayCocoaPodsTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		973A998AF7ACB7A3CFD7A10E /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7D59052C090D540A1CEB9ACC /* Images.xcassets in Resources */,
+				CEE99C8933273E7C8E652491 /* LaunchScreen.storyboard in Resources */,
+				EC0A0B3D18C7F4B8BC38471F /* Main.storyboard in Resources */,
+				7701E01D465EF70C7E1EA56F /* 微信.png in Resources */,
+				4A63E5CE7FB7507FFB2F933B /* 支付宝.png in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		B880347C8696BB3964F286A3 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5A106C9715EFC6EE4B186AFF /* DHAppDelegate.m in Sources */,
+				381AEE31603C71E9CDD520EA /* DHMockOrder.m in Sources */,
+				C2EB94A443300B7C4B796E92 /* DHSwiftExample.swift in Sources */,
+				06B21008F7F2BE24D85C78A2 /* DHViewController.m in Sources */,
+				37C30D3925DB22925A1BEC78 /* main.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C4CACEDC6D395B4DF4578D44 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				92327D9C804B9D6DA648A4F3 /* DHCredentialTests.m in Sources */,
+				2DE38001D3B1C5803CA9F3AA /* DHPayCallbackTests.m in Sources */,
+				5B24F87C6B3437118140720D /* DHPayResultTests.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		3CBABDFB11AE23893BCD238B /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = EC4FF2DC2BFC0E9D385F2829 /* DHPayCocoaPods */;
+			targetProxy = 1D7336B4C8F4582C23AD5949 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin PBXVariantGroup section */
+		09829E99BEBF8E56F9B46BC3 /* LaunchScreen.storyboard */ = {
+			isa = PBXVariantGroup;
+			children = (
+				79CC1FEFD698D0A7CB226F47 /* Base */,
+			);
+			name = LaunchScreen.storyboard;
+			sourceTree = "<group>";
+		};
+		91F7088679C171D340D5C1AD /* Main.storyboard */ = {
+			isa = PBXVariantGroup;
+			children = (
+				A998A50610D00025729F53A3 /* Base */,
+			);
+			name = Main.storyboard;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
+/* Begin XCBuildConfiguration section */
+		34CCD05639EFA51CE611E816 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.dhpay.cocoapods.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/DHPayCocoaPods.app/DHPayCocoaPods";
+			};
+			name = Debug;
+		};
+		3AA56014EF996A5FFEC62905 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.dhpay.cocoapods.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/DHPayCocoaPods.app/DHPayCocoaPods";
+			};
+			name = Release;
+		};
+		3D25104FF99E0DF299F0CC28 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DH_ALIPAY_SCHEME = dhpaydemococoapods;
+				DH_WECHAT_APP_ID = wxdemo;
+				DH_WECHAT_LINK = "";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		3F58E81D8ED45558990854C5 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = F8B771706E8B254F04E0D197 /* DemoDebug.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		EAE1A16AB5CE6F596268A840 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				OTHER_LDFLAGS = "$(inherited) -ObjC";
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.dhpay.cocoapods;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		EE1328A2832FA1FA3DF9B411 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				OTHER_LDFLAGS = "$(inherited) -ObjC";
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.dhpay.cocoapods;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		31B7F694D93A66BFB5A2B023 /* Build configuration list for PBXNativeTarget "DHPayCocoaPods" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				EAE1A16AB5CE6F596268A840 /* Debug */,
+				EE1328A2832FA1FA3DF9B411 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		910F07E0220C9F5FB18121B1 /* Build configuration list for PBXNativeTarget "DHPayCocoaPodsTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				34CCD05639EFA51CE611E816 /* Debug */,
+				3AA56014EF996A5FFEC62905 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		E93365E88760978E1B93767C /* Build configuration list for PBXProject "DHPayCocoaPods" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3F58E81D8ED45558990854C5 /* Debug */,
+				3D25104FF99E0DF299F0CC28 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 170FA33BE86AA858631E5772 /* Project object */;
+}

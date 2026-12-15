@@ -47,3 +47,11 @@ dist/
 build/
 docs/vendor-guide/rendered/
 docs/vendor-guide/.~*.docx
+
+# GitHub 发布分支跟踪二进制包，忽略演示工程生成的本地文件。
+!/DHPaySDK.xcframework/
+!/Vendor/AlipaySDK.xcframework/
+/Examples/Vendor/Frameworks/
+LocalPayment.xcconfig
+.swiftpm/
+.build/
