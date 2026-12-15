@@ -6,13 +6,17 @@
 
 ## 运行示例
 
-| 目录 | 打开文件与 Scheme | 离线交付包 | 从 GitHub 克隆后 |
-| --- | --- | --- | --- |
-| [CocoaPods](Examples/CocoaPods/) | DHPayCocoaPods.xcworkspace · DHPayCocoaPods | 已安装本地二进制 Pod | 在本目录执行 `pod install` |
-| [Vendor](Examples/Vendor/) | DHPayVendor.xcodeproj · DHPayVendor | Frameworks 已包含依赖 | 在本目录执行 `bash prepare.sh` 获取微信官方依赖 |
-| [SPM](Examples/SPM/) | DHPaySPM.xcodeproj · DHPaySPM | 使用本地 DHPay 包 | Xcode 自动解析 GitHub 版本及微信官方依赖 |
+| 目录 | 打开文件 | SDK 来源 |
+| --- | --- | --- |
+| [CocoaPods](Examples/CocoaPods/) | DHPayCocoaPods.xcworkspace | GitHub 二进制 Pod，标签 0.2.0 |
+| [SPM](Examples/SPM/) | DHPaySPM.xcodeproj | GitHub Swift Package，Exact Version 0.2.0 |
+| [Vendor](Examples/Vendor/) | DHPayVendor.xcodeproj | 本地 Frameworks 目录 |
 
-离线交付包内的三个目录可分别复制。选择任一工程和 iPhone 模拟器，按 ⌘R 运行。每个工程使用独立的 Bundle ID。工程内的 `App/DHViewController.m` 负责发起支付，`App/DHAppDelegate.m` 处理注册与回跳，`App/DHSwiftExample.swift` 为 Swift 调用示例。
+交付包已执行 `pod install`。CocoaPods 的安装来源见 [Podfile](Examples/CocoaPods/Podfile) 和 Podfile.lock。SPM 首次打开时需要联网解析 GitHub 包和微信依赖。无网络环境请选择 Vendor。
+
+从 GitHub 克隆仓库后，CocoaPods 示例请在对应目录执行 `pod install`，Vendor 示例请执行 `bash prepare.sh`。SDK 归档见 [GitHub Release](https://github.com/mhqamx/DHPay/releases/tag/0.2.0)。
+
+交付包内的三个目录可分别复制。选择任一工程和 iPhone 模拟器，按 ⌘R 运行。每个工程使用独立的 Bundle ID。工程内的 `App/DHViewController.m` 负责发起支付，`App/DHAppDelegate.m` 处理注册与回跳，`App/DHSwiftExample.swift` 为 Swift 调用示例。
 
 - **离线模拟**可验证两种渠道的成功、取消、失败和待确认状态。
 - **假单跳转**使用无效签名调用支付接口，仅供真机验证应用跳转。支付平台可能提示订单或签名错误。
@@ -36,7 +40,7 @@ DH_ALIPAY_SCHEME[sdk=iphoneos*] = yourappalipay
 pod 'DHPaySDK', :git => 'https://github.com/mhqamx/DHPay.git', :tag => '0.2.0'
 ```
 
-使用本地二进制 Pod 时，将根目录的 `DHPaySDK.xcframework`、`DHPaySDK.podspec`、`LICENSE` 放到宿主应用的 `Vendor/DHPaySDK/`，改用 `pod 'DHPaySDK', :path => 'Vendor/DHPaySDK'`。参考 [Podfile](Examples/CocoaPods/Podfile) 合并 post_install 设置，执行 `pod install` 并打开工作区。
+参考 [Podfile](Examples/CocoaPods/Podfile) 合并 post_install 设置，执行 `pod install` 并打开工作区。
 
 ### Vendor
 
@@ -44,9 +48,9 @@ pod 'DHPaySDK', :git => 'https://github.com/mhqamx/DHPay.git', :tag => '0.2.0'
 
 ### Swift Package Manager
 
-Xcode → File → Add Package Dependencies，填写 `https://github.com/mhqamx/DHPay.git`，选择 Exact Version 0.2.0 和产品 `DHPaySDK`。离线集成可选择 Add Local，指定交付包中的 `Examples/SPM/DHPay`。
+Xcode → File → Add Package Dependencies，填写 `https://github.com/mhqamx/DHPay.git`，选择 Exact Version 0.2.0 和产品 `DHPaySDK`。
 
-将包目录中的 `Resources/AlipaySDK.bundle` 复制至宿主应用，加入 Copy Bundle Resources。Other Linker Flags 保留 `$(inherited)` 并添加 `-ObjC`。示例工程已配置以上两项。业务代码使用 `import DHPaySDK` 或 `#import <DHPaySDK/DHPaySDK.h>`。
+将示例目录中的 `Examples/SPM/Resources/AlipaySDK.bundle` 复制至宿主应用，加入 Copy Bundle Resources。Other Linker Flags 保留 `$(inherited)` 并添加 `-ObjC`。示例工程已配置以上两项。业务代码使用 `import DHPaySDK` 或 `#import <DHPaySDK/DHPaySDK.h>`。
 
 ## 第三方组件
 

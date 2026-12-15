@@ -85,8 +85,7 @@
 			children = (
 				56DC71B766D117AA7C220539 /* AlipaySDK.bundle */,
 			);
-			name = Resources;
-			path = ../../Resources;
+			path = Resources;
 			sourceTree = "<group>";
 		};
 		4A8D02E7721EF3AAD9BB6D1C /* Resources */ = {

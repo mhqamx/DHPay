@@ -225,23 +225,12 @@ pre .type{color:#075fad}
 <h2>SDK 集成</h2>
 <p>请选择一种方式集成。DHPaySDK 以静态 XCFramework 交付，包含 iOS 真机 arm64 和模拟器 arm64、x86_64 架构。已接入相同渠道 SDK 的应用请避免重复链接。</p>
 <h3 id="pods">1. CocoaPods</h3>
-<p>通过 <a href="https://github.com/mhqamx/DHPay">GitHub</a> 安装时，在 Podfile 的应用 Target 中添加以下依赖。</p>
-<pre data-file="Podfile · 远程二进制依赖"><code>pod 'DHPaySDK', :git =&gt; 'https://github.com/mhqamx/DHPay.git', :tag =&gt; '0.2.0'</code></pre>
-<p>通过本地二进制 Pod 安装时，将交付包中的以下三个文件复制到工程的 <code>Vendor/DHPaySDK/</code> 目录。</p>
-<pre data-file="宿主工程目录"><code>ShopApp/
-├── Podfile
-├── ShopApp.xcodeproj
-└── Vendor/
-    └── DHPaySDK/
-        ├── DHPaySDK.xcframework
-        ├── DHPaySDK.podspec
-        └── LICENSE</code></pre>
-<p>在 Podfile 中添加本地依赖，将 <code>ShopApp</code> 替换为实际的 Target 名称。</p>
-<pre data-file="Podfile · 二进制本地依赖"><code>platform :ios, '15.0'
+<p>在 Podfile 的应用 Target 中添加 <a href="https://github.com/mhqamx/DHPay">GitHub</a> 二进制依赖，将 <code>ShopApp</code> 替换为实际 Target 名称。</p>
+<pre data-file="Podfile · GitHub"><code>platform :ios, '15.0'
 use_frameworks! :linkage =&gt; :static
 
 target 'ShopApp' do
-    pod 'DHPaySDK', :path =&gt; 'Vendor/DHPaySDK'
+    pod 'DHPaySDK', :git =&gt; 'https://github.com/mhqamx/DHPay.git', :tag =&gt; '0.2.0'
 end</code></pre>
 <p>参照 <code>Examples/CocoaPods/Podfile</code> 合并 post_install 逻辑，确保渠道依赖的最低系统版本及 Apple Silicon 模拟器架构配置正确。在 Podfile 所在目录执行以下命令。</p>
 <pre data-file="终端 · 在 Podfile 所在目录执行"><code>pod install
@@ -249,7 +238,7 @@ open ShopApp.xcworkspace</code></pre>
 <p>CocoaPods 会同时引入微信 OpenSDK、支付宝 SDK 及相关资源。示例工程使用 <code>WechatOpenSDK-XCFramework 2.0.5</code> 和 <code>AlipaySDK-iOS 15.8.30</code>。</p>
 <p><strong>注意</strong>　已集成微信登录或分享的应用应保留原有业务回调，并避免重复链接微信 SDK。DHPaySDK 为静态库，无需手动添加至 Embed Frameworks。</p>
 <h3 id="vendor">2. 本地集成</h3>
-<p>使用离线交付包的 <code>Examples/Vendor/Frameworks</code> 目录。从 GitHub 克隆工程时，请先在 <code>Examples/Vendor</code> 执行 <code>bash prepare.sh</code>。</p>
+<p>使用交付包中的 <code>Examples/Vendor/Frameworks</code> 目录。从 GitHub 克隆工程时，请先在 <code>Examples/Vendor</code> 执行 <code>bash prepare.sh</code>。</p>
 <ol>
 <li>将 DHPaySDK.xcframework、WechatOpenSDK.xcframework 和 AlipaySDK.xcframework 加入应用 Target，在 General → Frameworks, Libraries, and Embedded Content 中选择 Do Not Embed。</li>
 <li>在 Build Phases → Copy Bundle Resources 中添加 <code>AlipaySDK.bundle</code>，并将微信的 PrivacyInfo.xcprivacy 声明合并至应用隐私清单。</li>
@@ -259,8 +248,8 @@ open ShopApp.xcworkspace</code></pre>
 <h3 id="spm">3. Swift Package Manager</h3>
 <p>在 Xcode 中选择 File → Add Package Dependencies，填写以下地址，选择 Exact Version <code>0.2.0</code>，将产品 <code>DHPaySDK</code> 添加至应用 Target。</p>
 <pre data-file="Package URL"><code>https://github.com/mhqamx/DHPay.git</code></pre>
-<p>离线集成时选择 Add Local，指定交付包中的 <code>Examples/SPM/DHPay</code> 目录。应用通过 <code>import DHPaySDK</code> 或 <code>#import &lt;DHPaySDK/DHPaySDK.h&gt;</code> 访问公开接口。</p>
-<p>将包内的 <code>Resources/AlipaySDK.bundle</code> 复制到宿主工程并加入应用 Target 的 Copy Bundle Resources。在 Other Linker Flags 中保留 <code>$(inherited)</code> 并添加 <code>-ObjC</code>。示例工程已包含上述设置。</p>
+<p>Xcode 解析完成后，可在 Package Dependencies 查看 DHPay 0.2.0。应用通过 <code>import DHPaySDK</code> 或 <code>#import &lt;DHPaySDK/DHPaySDK.h&gt;</code> 访问公开接口。</p>
+<p>将示例中的 <code>Examples/SPM/Resources/AlipaySDK.bundle</code> 复制到宿主工程并加入应用 Target 的 Copy Bundle Resources。在 Other Linker Flags 中保留 <code>$(inherited)</code> 并添加 <code>-ObjC</code>。示例工程已包含上述设置。</p>
 </section>
 <section id="xcode">
 <h2>工程配置</h2>
@@ -554,11 +543,11 @@ func application(_ application: UIApplication,
 </section>
 <section id="demo">
 <h2>示例工程</h2>
-<p>三个示例均使用同一版本的 DHPaySDK 归档。离线交付包已包含依赖，选择对应工程和同名 Scheme 即可运行。</p>
+<p>CocoaPods 和 SPM 示例均从 GitHub 获取 DHPaySDK 0.2.0。交付包的 CocoaPods 示例已安装远端依赖，SPM 首次解析需联网。离线运行请选择 Vendor 示例。</p>
 <table><thead><tr><th>集成方式</th><th>示例目录</th><th>打开文件</th></tr></thead><tbody>
-<tr><td>CocoaPods</td><td>Examples/CocoaPods</td><td>DHPayCocoaPods.xcworkspace</td></tr>
-<tr><td>Vendor</td><td>Examples/Vendor</td><td>DHPayVendor.xcodeproj</td></tr>
-<tr><td>SPM</td><td>Examples/SPM</td><td>DHPaySPM.xcodeproj</td></tr>
+<tr><td>CocoaPods（GitHub）</td><td>Examples/CocoaPods</td><td>DHPayCocoaPods.xcworkspace</td></tr>
+<tr><td>Vendor（本地）</td><td>Examples/Vendor</td><td>DHPayVendor.xcodeproj</td></tr>
+<tr><td>SPM（GitHub）</td><td>Examples/SPM</td><td>DHPaySPM.xcodeproj</td></tr>
 </tbody></table>
 <p>从 GitHub 克隆时，CocoaPods 示例需先执行 <code>pod install</code>，Vendor 示例需先执行 <code>bash prepare.sh</code>，SPM 示例首次打开时由 Xcode 解析远端依赖。真机运行前，在 Signing &amp; Capabilities 选择开发团队并设置实际 Bundle ID。</p>
 <table><thead><tr><th>模式</th><th>操作说明</th><th>验证范围</th></tr></thead><tbody>
