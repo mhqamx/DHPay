@@ -1,6 +1,6 @@
-# DHPaySDK 0.2.1 验收清单
+# DHPaySDK 0.2.2 验收清单
 
-从 Examples/CocoaPods、Examples/Vendor 或 Examples/SPM 选择演示工程。打开 CocoaPods 的工作区或其他方式的工程文件，选择同名 Scheme。每轮记录设备、系统、SDK 版本、渠道、脱敏订单号、客户端返回码及服务端最终状态。不要附订单串、签名、密钥或原始回跳 URL。
+从 Examples/CocoaPods、Examples/Core、Examples/Vendor 或 Examples/SPM 选择演示工程。打开 CocoaPods 或 Core 的工作区或其他方式的工程文件，选择同名 Scheme。每轮记录设备、系统、SDK 版本、渠道、脱敏订单号、客户端返回码及服务端最终状态。不要附订单串、签名、密钥或原始回跳 URL。
 
 ## 本机与模拟器
 

@@ -3,7 +3,7 @@ use_frameworks! :linkage => :static
 platform :ios, '15.0'
 
 target 'DHPayCocoaPods' do
-  pod 'DHPaySDK', :git => 'https://github.com/mhqamx/DHPay.git', :tag => '0.2.1'
+  pod 'DHPaySDK', :git => 'https://github.com/mhqamx/DHPay.git', :tag => '0.2.2'
 
   target 'DHPayCocoaPodsTests' do
     inherit! :search_paths
